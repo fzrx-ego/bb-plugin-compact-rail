@@ -4,6 +4,8 @@ The navigation rail is 40 px wide with 28 px buttons and 16 px icons. Button spa
 
 Window gutters on the right and bottom use 60% of BB’s default size: 7.2 px with a 16 px root font. The File Tree panel uses the same outer gutters when installed.
 
+With Chat Sidebar, the theme hides BB’s duplicate new-chat header control. In the framed desktop app it also removes the empty sidebar header row and adds space above Chat Sidebar’s search field. The Office Studio header button is hidden; Office Studio remains available from the side panel’s add-tab menu.
+
 ## Activate
 
 Install the plugin, then select Compact Rail in Settings → Appearance. Installing the plugin does not switch your current theme. Choose Default to restore the default layout.
