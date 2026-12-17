@@ -16,7 +16,16 @@ Install the plugin, then select Compact Rail in Settings → Appearance. Install
 
 ## Compatibility
 
-Requires BB 0.46 or later and Plugin SDK 0.6.37 or later. Compact sizing applies to desktop viewports at least 768 px wide with a fine pointer. The theme retains BB’s default light and dark colors.
+Requires BB 0.46 or later and Plugin SDK 0.6.37 or later. Compact sizing applies to desktop viewports at least 768 px wide with a fine pointer.
+
+In dark mode, blue-tinted glass appears on the following controls.
+
+- Chat Sidebar quick actions and menus
+- Header Pins and File Tree menus
+- Quick Reply’s floating reaction toolbar and comment editor
+- Sidebar footer panels and BB menus that open upward from the start edge
+
+With reduced transparency, these surfaces use a solid tint. Light mode keeps BB’s default colors.
 
 This theme uses internal BB layout selectors. BB interface updates may require a theme update. File Tree is optional. If it is already open when switching themes, resize the window once to refresh its reserved width.
 
