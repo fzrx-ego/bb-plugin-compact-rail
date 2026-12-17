@@ -83,3 +83,59 @@
     padding-bottom: 0.45rem !important;
   }
 }
+
+/* BB's thread actions menu: fade and grow from 95%, approaching from the
+   trigger side. Animate the contents, leaving Radix's positioning layer alone. */
+@keyframes compact-menu-in {
+  from {
+    opacity: 0;
+    transform: translate(var(--compact-x, 0px), var(--compact-y, 0px)) scale(.95);
+  }
+}
+@keyframes compact-menu-out {
+  to { opacity: 0; transform: scale(.95); }
+}
+
+:root [data-radix-popper-content-wrapper] > :is([role="menu"], [role="listbox"], [role="dialog"])[data-state] {
+  --compact-x: 0px;
+  --compact-y: 0px;
+  transform-origin: center;
+  animation: compact-menu-in 150ms ease;
+  &[data-side="bottom"] { --compact-y: -8px; }
+  &[data-side="top"] { --compact-y: 8px; }
+  &[data-side="left"] { --compact-x: 8px; }
+  &[data-side="right"] { --compact-x: -8px; }
+  &[data-state="closed"] { animation-name: compact-menu-out; }
+  @media (prefers-reduced-motion: reduce) { animation: none; }
+}
+
+/* Footer disclosures (usage, accounts, server picker) mount above the toolbar.
+   Let BB set their final height once instead of resizing the list every frame. */
+:root section[data-testid^="plugin-sidebar-footer-disclosure-"] {
+  --compact-y: 8px;
+  transition: none;
+  @media (prefers-reduced-motion: no-preference) {
+    animation: compact-menu-in 150ms ease;
+  }
+}
+
+/* Mirror the native secondary panel. Its split and divider already use this
+   timing. Keep the sidebar gap and visibility in sync with its moving edge. */
+@media (min-width: 768px) {
+  body {
+    --compact-panel-time: 220ms;
+    --compact-panel-ease: cubic-bezier(.32, .72, 0, 1);
+    @media (prefers-reduced-motion: reduce) { --compact-panel-time: 0s; }
+  }
+  [data-testid="app-layout-root"] [data-sidebar="gap"],
+  [data-testid="app-layout-root"] [data-sidebar="panel"] {
+    transition-duration: var(--compact-panel-time), var(--compact-panel-time), var(--compact-panel-time), 0s;
+    transition-timing-function: var(--compact-panel-ease);
+  }
+  [data-testid="app-layout-root"] [data-collapsible="rail"] [data-sidebar="collapsible-body"] {
+    transition-delay: var(--compact-panel-time);
+  }
+  [data-testid="app-layout-root"] [data-collapsible="offcanvas"] [data-sidebar="panel"] {
+    transition-delay: 0s, 0s, 0s, var(--compact-panel-time);
+  }
+}
