@@ -27,6 +27,11 @@
     padding-top: 0.5rem;
   }
 
+  /* Open folder in an app stays in the thread menu and on its shortcut. */
+  [data-thread-header-workflow-actions] > [data-thread-header-responsive-action]:has([aria-label="Choose another app to open folder"]) {
+    display: none;
+  }
+
   /* Office Studio is also available in the side panel's add-tab menu. */
   [data-thread-header-workflow-actions] [data-bb-plugin="office-viewer"] > [role="group"][aria-label="Office Studio"] {
     display: none;
@@ -54,27 +59,42 @@
     border-color: var(--border-seam);
   }
 
-  /* Clip content to the inside of the 1px border, retaining the title bar
-     above it. Both arcs share the native border's center. */
+  /* Round the card without masking it. A mask or a non-rectangular clip-path
+     sends the whole pane through an offscreen pass on every repaint, so
+     streaming text kept the GPU busy. BB already draws the rounded hairline
+     on its inset-edge overlay; static caps on that overlay repaint only the
+     corners outside the arc in the frame colour (the sidebar under
+     --surface-recessed, as BB paints the frame). */
   [data-testid="app-layout-root"][data-framed] main[data-sidebar="inset"] > * {
-    --bb-compact-rail-inner-radius: calc(var(--bb-frame-card-radius) - 1px);
-    --bb-compact-rail-inner-top: calc(var(--bb-window-title-bar-height) + 1px);
-    --bb-compact-rail-left-radius: var(--bb-compact-rail-inner-radius);
-    --bb-compact-rail-left-mask: linear-gradient(transparent, transparent);
-    mask:
-      var(--bb-compact-rail-left-mask),
-      linear-gradient(#000 0 0) top / 100% var(--bb-window-title-bar-height) no-repeat,
-      linear-gradient(#000 0 0) center bottom / calc(100% - var(--bb-compact-rail-inner-radius) * 2) calc(100% - var(--bb-compact-rail-inner-top)) no-repeat,
-      linear-gradient(#000 0 0) center bottom / 100% calc(100% - var(--bb-compact-rail-inner-top) - var(--bb-compact-rail-inner-radius)) no-repeat,
-      radial-gradient(circle at var(--bb-compact-rail-inner-radius) calc(var(--bb-compact-rail-inner-top) + var(--bb-compact-rail-inner-radius)), #000 calc(var(--bb-compact-rail-inner-radius) - 0.5px), transparent var(--bb-compact-rail-inner-radius)),
-      radial-gradient(circle at calc(100% - var(--bb-compact-rail-inner-radius)) calc(var(--bb-compact-rail-inner-top) + var(--bb-compact-rail-inner-radius)), #000 calc(var(--bb-compact-rail-inner-radius) - 0.5px), transparent var(--bb-compact-rail-inner-radius));
-    clip-path: inset(0 round 0 0 var(--bb-compact-rail-inner-radius) var(--bb-compact-rail-left-radius));
+    mask: none;
   }
 
-  /* BB keeps the left edge square while the sidebar adjoins the card. */
-  [data-testid="app-layout-root"][data-framed] main[data-sidebar="inset"][class*="--bb-window-card-mask-square-left"] > * {
-    --bb-compact-rail-left-radius: 0px;
-    --bb-compact-rail-left-mask: linear-gradient(#000 0 0) left bottom / var(--bb-compact-rail-inner-radius) calc(100% - var(--bb-compact-rail-inner-top)) no-repeat;
+  /* The old mask trimmed the outer half of this 1px edge; keep that hairline. */
+  [data-testid="app-layout-root"][data-framed] main[data-sidebar="inset"] > [data-sidebar="inset-edge"] {
+    border-width: 0.5px;
+  }
+
+  [data-testid="app-layout-root"][data-framed] main[data-sidebar="inset"] > [data-sidebar="inset-edge"]::before {
+    --cr-r: var(--bb-frame-card-radius);
+    --cr-l: var(--cr-r);
+    content: "";
+    position: absolute;
+    inset: -0.5px;
+    pointer-events: none;
+    background:
+      radial-gradient(circle at 100% 100%, transparent calc(var(--cr-l) - 0.25px), var(--surface-recessed) calc(var(--cr-l) + 0.25px)) left top / var(--cr-l) var(--cr-l) no-repeat,
+      radial-gradient(circle at 0 100%, transparent calc(var(--cr-r) - 0.25px), var(--surface-recessed) calc(var(--cr-r) + 0.25px)) right top / var(--cr-r) var(--cr-r) no-repeat,
+      radial-gradient(circle at 100% 0, transparent calc(var(--cr-l) - 0.25px), var(--surface-recessed) calc(var(--cr-l) + 0.25px)) left bottom / var(--cr-l) var(--cr-l) no-repeat,
+      radial-gradient(circle at 0 0, transparent calc(var(--cr-r) - 0.25px), var(--surface-recessed) calc(var(--cr-r) + 0.25px)) right bottom / var(--cr-r) var(--cr-r) no-repeat,
+      radial-gradient(circle at 100% 100%, transparent calc(var(--cr-l) - 0.25px), var(--sidebar) calc(var(--cr-l) + 0.25px)) left top / var(--cr-l) var(--cr-l) no-repeat,
+      radial-gradient(circle at 0 100%, transparent calc(var(--cr-r) - 0.25px), var(--sidebar) calc(var(--cr-r) + 0.25px)) right top / var(--cr-r) var(--cr-r) no-repeat,
+      radial-gradient(circle at 100% 0, transparent calc(var(--cr-l) - 0.25px), var(--sidebar) calc(var(--cr-l) + 0.25px)) left bottom / var(--cr-l) var(--cr-l) no-repeat,
+      radial-gradient(circle at 0 0, transparent calc(var(--cr-r) - 0.25px), var(--sidebar) calc(var(--cr-r) + 0.25px)) right bottom / var(--cr-r) var(--cr-r) no-repeat;
+  }
+
+  /* With the sidebar hidden the card's left corners stay square. */
+  [data-testid="app-layout-root"][data-framed] main[data-sidebar="inset"][class*="--bb-window-card-mask-square-left"] > [data-sidebar="inset-edge"]::before {
+    --cr-l: 0px;
   }
 
   /* The file-tree portal also keeps frame sizes in React inline styles. */
