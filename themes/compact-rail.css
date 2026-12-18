@@ -143,8 +143,25 @@
     background-color: color-mix(in srgb, var(--compact-glass-surface) 90%, transparent);
     border-color: color-mix(in srgb, var(--foreground) 18%, transparent);
     box-shadow: var(--shadow-md);
-    -webkit-backdrop-filter: blur(16px) saturate(1.5);
-    backdrop-filter: blur(16px) saturate(1.5);
+    /* A filter on an overflow-clipped menu traps Radix's fixed submenus.
+       Anchor the glass to the transformed popper wrapper instead, so it
+       stays put even when the menu scrolls. */
+    @media not (prefers-reduced-transparency: reduce) {
+      [data-radix-popper-content-wrapper] > &[data-radix-menu-content]::before {
+        content: "";
+        position: fixed;
+        inset: 1px;
+        border-radius: inherit;
+        pointer-events: none;
+        z-index: -1;
+      }
+
+      &:not([data-radix-menu-content]),
+      &[data-radix-menu-content]::before {
+        -webkit-backdrop-filter: blur(16px) saturate(1.5);
+        backdrop-filter: blur(16px) saturate(1.5);
+      }
+    }
 
     & .text-destructive {
       color: color-mix(in srgb, var(--destructive) 63%, white);

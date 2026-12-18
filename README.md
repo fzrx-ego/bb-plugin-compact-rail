@@ -36,3 +36,9 @@ npm install
 npm run typecheck
 bb plugin build
 ```
+
+To check nested menus, enable Compact Rail in dark mode and right-click a project
+chat in Chat Sidebar. Hover over Project colour, move into the palette and scroll
+to the last color. The palette should remain open beyond the parent menu's edge
+and highlight the last item. Press Escape without changing the color. Repeat
+at 800 × 650 and with reduced transparency enabled.
