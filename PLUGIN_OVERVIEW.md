@@ -6,6 +6,10 @@ Window gutters on the right and bottom use 60% of BB’s default size: 7.2 px wi
 
 With Chat Sidebar, the theme hides BB’s duplicate new-chat header control. In the framed desktop app it also removes the empty sidebar header row and adds space above Chat Sidebar’s search field. The Office Studio header button is hidden; Office Studio remains available from the side panel’s add-tab menu.
 
+## Activity indicators
+
+Active text labels such as Working and Running show three dots in sequence. The dots keep a fixed width so nearby text stays in place. With reduced motion or forced colors enabled, the dots stay still.
+
 ## Activate
 
 Install the plugin, then select Compact Rail in Settings → Appearance. Installing the plugin does not switch your current theme. Choose Default to restore the default layout.

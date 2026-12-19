@@ -1,6 +1,6 @@
 {
   "name": "bb-plugin-compact-rail",
-  "version": "0.1.8",
+  "version": "0.1.9",
   "type": "module",
   "engines": {
     "bb": ">=0.46",
@@ -13,6 +13,7 @@
       "icon": "./assets/icon.svg"
     },
     "server": "./server.ts",
+    "app": "./app.ts",
     "skills": [],
     "themes": [
       {

@@ -104,6 +104,45 @@
   }
 }
 
+/* Mark each text label once when Compact Rail becomes active. The content
+   script distinguishes built-in punctuation from labels needing a suffix. */
+@keyframes compact-label-ready {
+  from { --compact-label-ready: 0; }
+  to { --compact-label-ready: 1; }
+}
+
+:root[data-compact-rail] .bb-motion-shine:not(:has(> *)) {
+  mask-image: none;
+  will-change: auto;
+  animation: compact-label-ready 0s;
+}
+
+/* Reserve the width of all three periods even when only one is lit.
+   Generated punctuation is decorative and never part of the copied text. */
+.bb-motion-shine[data-compact-dots="append"]::after {
+  content: "..." / "";
+  display: inline-block;
+}
+
+@keyframes compact-dots {
+  from { background-size: calc(100% - .6em) 100%; }
+  to { background-size: 100% 100%; }
+}
+
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  :root:not([data-bb-document-hidden]) .bb-motion-shine:not([data-motion-offscreen], [inert] *, [aria-hidden="true"] *) {
+    &[data-compact-dots="existing"],
+    &[data-compact-dots="append"]::after {
+      background-color: color-mix(in srgb, var(--foreground) 22%, transparent);
+      background-image: linear-gradient(var(--foreground), var(--foreground));
+      background-repeat: no-repeat;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: compact-dots 1.5s steps(3, jump-none) infinite;
+    }
+  }
+}
+
 /* BB's thread actions menu: fade and grow from 95%, approaching from the
    trigger side. Animate the contents, leaving Radix's positioning layer alone. */
 @keyframes compact-menu-in {
